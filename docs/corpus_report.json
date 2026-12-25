@@ -1,0 +1,124 @@
+{
+  "wgsl": {
+    "total": 201,
+    "validated": 69,
+    "emitted_spv": 55,
+    "naga_verified_spv": 35,
+    "naga_verified_wgsl": 48,
+    "failed": 132,
+    "validated_files": [
+      "10093-select-vector-condition-webgl2.wgsl",
+      "6220-break-from-loop.wgsl",
+      "6438-conflicting-idents.wgsl",
+      "7048-multiple-dynamic-1.wgsl",
+      "8820-multiple-local-invocation-index-id.wgsl",
+      "9489-loop-local-var-init.wgsl",
+      "9717-texture-sample-level-offset.wgsl",
+      "9883-atomic_sub-negative.wgsl",
+      "abstract-types-builtins.wgsl",
+      "array-in-ctor.wgsl",
+      "array-in-function-return-type.wgsl",
+      "atomicOps-float32.wgsl",
+      "boids.wgsl",
+      "bounds-check-dynamic-buffer.wgsl",
+      "bounds-check-image-restrict-depth.wgsl",
+      "bounds-check-image-restrict-unsigned.wgsl",
+      "bounds-check-image-rzsw-depth.wgsl",
+      "bounds-check-image-rzsw-unsigned.wgsl",
+      "bounds-check-restrict.wgsl",
+      "bounds-check-zero.wgsl",
+      "break-if.wgsl",
+      "collatz.wgsl",
+      "debug-symbol-simple.wgsl",
+      "diagnostic-filter.wgsl",
+      "early-depth-test-conservative-greater.wgsl"
+    ],
+    "top_failure_reasons": [
+      [
+        "WGSL parse error (13:14): unknown WGSL @builtin name",
+        4
+      ],
+      [
+        "WGSL parse error (4:20): unknown WGSL function or builtin",
+        3
+      ],
+      [
+        "WGSL parse error (5:16): expected '<' after vecN",
+        3
+      ],
+      [
+        "WGSL parse error (1:17): unknown WGSL type name",
+        3
+      ],
+      [
+        "WGSL parse error (7:13): unknown WGSL function or builtin",
+        2
+      ],
+      [
+        "WGSL parse error (15:9): unknown WGSL function or builtin",
+        2
+      ],
+      [
+        "WGSL parse error (21:9): unknown WGSL function or builtin",
+        2
+      ],
+      [
+        "WGSL parse error (58:58): expected ')'",
+        2
+      ],
+      [
+        "WGSL parse error (4:14): unknown WGSL @builtin name",
+        2
+      ],
+      [
+        "WGSL parse error (13:6): unknown WGSL type name",
+        2
+      ]
+    ]
+  },
+  "glsl": {
+    "total": 4,
+    "validated": 0,
+    "emitted_spv": 0,
+    "naga_verified_spv": 0,
+    "naga_verified_wgsl": 0,
+    "failed": 4,
+    "validated_files": [],
+    "top_failure_reasons": [
+      [
+        "GLSL parse error (8:9): expected member name",
+        1
+      ],
+      [
+        "GLSL parse error (6:5): unknown GLSL type",
+        1
+      ],
+      [
+        "GLSL parse error (3:10): undeclared GLSL identifier",
+        1
+      ],
+      [
+        "GLSL parse error (12:24): undeclared GLSL identifier",
+        1
+      ]
+    ]
+  },
+  "spv": {
+    "total": 4,
+    "validated": 2,
+    "emitted_spv": 2,
+    "naga_verified_spv": 2,
+    "naga_verified_wgsl": 2,
+    "failed": 2,
+    "validated_files": [
+      "math.spv",
+      "affine3d.spv"
+    ],
+    "top_failure_reasons": [
+      [
+        "SPIR-V parse error: ",
+        2
+      ]
+    ]
+  }
+}

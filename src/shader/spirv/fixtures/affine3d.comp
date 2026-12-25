@@ -1,0 +1,23 @@
+#version 450
+layout(local_size_x = 8, local_size_y = 4, local_size_z = 2) in;
+
+layout(set = 0, binding = 2, std140) uniform Params {
+    uint scale;
+    uint bias;
+    uint stride_x;
+    uint stride_y;
+} params;
+
+layout(set = 1, binding = 3, std430) readonly buffer InputBuf {
+    uint src[];
+} in_buf;
+
+layout(set = 1, binding = 7, std430) buffer OutputBuf {
+    uint dst[];
+} out_buf;
+
+void main() {
+    uvec3 gid = gl_GlobalInvocationID;
+    uint idx = gid.z * params.stride_y * params.stride_x + gid.y * params.stride_x + gid.x;
+    out_buf.dst[idx] = in_buf.src[idx] * params.scale + params.bias;
+}

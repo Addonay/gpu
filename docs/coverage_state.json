@@ -1,0 +1,1679 @@
+{
+  "exact": {
+    "wgpu::Instance": {
+      "zig_equivalent": "`gpu.Instance` (`src/core/instance.zig`)",
+      "behavior": "Owned GPU instance dynamically loading native Vulkan, enumerating all live physical devices, and explicitly gating optional dummy backend.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "negative_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "evidence": [
+        "src/core/instance.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    "wgpu::Instance::new": {
+      "zig_equivalent": "`gpu.Instance.init` (`src/core/instance.zig`)",
+      "behavior": "Creates an owned Instance with explicit backend mask (`Backends`).",
+      "status": "implemented",
+      "positive_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/instance.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    "wgpu::Instance::enumerate_adapters": {
+      "zig_equivalent": "`gpu.Instance.enumerateAdapters` (`src/core/instance.zig`)",
+      "behavior": "Enumerates all discovered physical devices (e.g., RADV RENOIR + llvmpipe) with native feature, limit, queue-family, and driver metadata.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/instance.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    "wgpu::Instance::request_adapter": {
+      "zig_equivalent": "`gpu.Instance.requestAdapter` (`src/core/instance.zig`)",
+      "behavior": "Selects an adapter by power preference, fallback policy, and optional backend filter.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "negative_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "evidence": [
+        "src/core/instance.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    "wgpu::Adapter": {
+      "zig_equivalent": "`gpu.Adapter` (`src/core/instance.zig`)",
+      "behavior": "Discovered physical GPU adapter exposing native features, granular limits, downlevel caps, queue families, and device negotiation.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "negative_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "evidence": [
+        "src/core/instance.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    "wgpu::Adapter::request_device": {
+      "zig_equivalent": "`gpu.Adapter.requestDevice` (`src/core/instance.zig`)",
+      "behavior": "Strictly negotiates required features and granular limits against real adapter capabilities and creates an OwnedDevice + Queue.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "negative_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters",
+        "FeatureSet negotiation and GranularLimits validation catch unsupported features and limits accurately"
+      ],
+      "evidence": [
+        "src/core/instance.zig",
+        "src/core/capabilities.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    "wgpu::Adapter::features": {
+      "zig_equivalent": "`gpu.Adapter.features` (`src/core/instance.zig`)",
+      "behavior": "Returns real probed `FeatureSet` including standard, optional, and individually-gated experimental flags.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "FeatureSet negotiation and GranularLimits validation catch unsupported features and limits accurately"
+      ],
+      "negative_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "evidence": [
+        "src/core/instance.zig",
+        "src/core/capabilities.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    "wgpu::Adapter::limits": {
+      "zig_equivalent": "`gpu.Adapter.limits` (`src/core/instance.zig`)",
+      "behavior": "Returns real probed `GranularLimits` from Vulkan physical device limits.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "FeatureSet negotiation and GranularLimits validation catch unsupported features and limits accurately"
+      ],
+      "negative_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "evidence": [
+        "src/core/instance.zig",
+        "src/core/capabilities.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    "wgpu::Adapter::get_info": {
+      "zig_equivalent": "`gpu.Adapter.getInfo` (`src/core/instance.zig`)",
+      "behavior": "Returns `AdapterInfo` (name, driver, driver_info, vendor/device IDs, device_type, timestamp_period_ns, fallback flag).",
+      "status": "implemented",
+      "positive_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/instance.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    "wgpu::Adapter::get_downlevel_capabilities": {
+      "zig_equivalent": "`gpu.Adapter.downlevelCapabilities` (`src/core/instance.zig`)",
+      "behavior": "Reports `DownlevelCapabilities` and WebGPU compliance status.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "multi-backend contract matrix covers every backend with consistent shader targets and conventions"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/capabilities.zig",
+        "src/core/backend_contracts.zig"
+      ]
+    },
+    "wgpu::Surface": {
+      "zig_equivalent": "`gpu.Surface` (`src/core/instance.zig`) + `gpu.vulkan.WindowSwapchain` (`src/platform/vulkan.zig`)",
+      "behavior": "Surface capabilities, configuration, resize, acquire, present, and suboptimal/timeout/outdated/lost status handling.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "Surface validates configuration, resizes cleanly, and handles suboptimal, timeout, outdated, and lost states",
+        "surface format: BGRA8 first, then RGBA8, both sRGB-encoded; nothing else"
+      ],
+      "negative_test_ids": [
+        "Surface validates configuration, resizes cleanly, and handles suboptimal, timeout, outdated, and lost states",
+        "busy swapchains defer instead of blocking event dispatch"
+      ],
+      "evidence": [
+        "src/core/instance.zig",
+        "src/platform/vulkan.zig"
+      ]
+    },
+    "wgpu::Surface::configure": {
+      "zig_equivalent": "`gpu.Surface.configure` (`src/core/instance.zig`)",
+      "behavior": "Validates dimensions, format, present mode, color space, and composite alpha before configuring surface.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "Surface validates configuration, resizes cleanly, and handles suboptimal, timeout, outdated, and lost states"
+      ],
+      "negative_test_ids": [
+        "Surface validates configuration, resizes cleanly, and handles suboptimal, timeout, outdated, and lost states"
+      ],
+      "evidence": [
+        "src/core/instance.zig"
+      ]
+    },
+    "wgpu::Surface::get_current_texture": {
+      "zig_equivalent": "`gpu.Surface.acquireCurrentTexture` (`src/core/instance.zig`)",
+      "behavior": "Acquires next surface image and reports ok/suboptimal/timeout/outdated/lost/OOM status.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "Surface validates configuration, resizes cleanly, and handles suboptimal, timeout, outdated, and lost states"
+      ],
+      "negative_test_ids": [
+        "Surface validates configuration, resizes cleanly, and handles suboptimal, timeout, outdated, and lost states"
+      ],
+      "evidence": [
+        "src/core/instance.zig"
+      ]
+    },
+    "wgpu::Device": {
+      "zig_equivalent": "`gpu.Device` & `gpu.OwnedDevice` (`src/root.zig`, `src/core/instance.zig`)",
+      "behavior": "Independent GPU device owning resource pools, validation policy, loss state, error scopes, encoders, and native backend.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "a stale handle never aliases the next generation block",
+        "cross-device handles and expired or nested passes are harmless",
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "negative_test_ids": [
+        "cross-device handles and expired or nested passes are harmless",
+        "ErrorScopeStack captures matching filter, bubbles non-matching, and delivers uncaptured errors"
+      ],
+      "evidence": [
+        "src/root.zig",
+        "src/core/instance.zig",
+        "examples/instance_encoder.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::Device::push_error_scope": {
+      "zig_equivalent": "`gpu.ErrorScopeStack.push` / `.pop` (`src/core/instance.zig`)",
+      "behavior": "Nested WebGPU error scopes matching validation, out_of_memory, and internal filters.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "ErrorScopeStack captures matching filter, bubbles non-matching, and delivers uncaptured errors"
+      ],
+      "negative_test_ids": [
+        "ErrorScopeStack captures matching filter, bubbles non-matching, and delivers uncaptured errors"
+      ],
+      "evidence": [
+        "src/core/instance.zig"
+      ]
+    },
+    "wgpu::Device::on_uncaptured_error": {
+      "zig_equivalent": "`gpu.ErrorScopeStack.setUncapturedErrorHandler` (`src/core/instance.zig`)",
+      "behavior": "Delivers errors not captured by an enclosing error scope to user callback.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "ErrorScopeStack captures matching filter, bubbles non-matching, and delivers uncaptured errors"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/instance.zig"
+      ]
+    },
+    "wgpu::Device::create_buffer": {
+      "zig_equivalent": "`gpu.Device.createBuffer` (`src/root.zig`)",
+      "behavior": "Creates a generation-checked GPU buffer with vertex, index, storage, indirect, staging, copy, and write usages.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "a stale handle never aliases the next generation block",
+        "examples/compute_reflect.zig:runMathDerived"
+      ],
+      "negative_test_ids": [
+        "cross-device handles and expired or nested passes are harmless"
+      ],
+      "evidence": [
+        "src/root.zig",
+        "examples/compute_reflect.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::Device::create_texture": {
+      "zig_equivalent": "`gpu.Device.createImage` (`src/root.zig`)",
+      "behavior": "Creates a 2D/3D/cube/array image with validated format, mip levels, sample count, and usage.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "evidence": [
+        "src/root.zig",
+        "examples/gpu_features_e2e.zig",
+        "examples/showcase.zig"
+      ]
+    },
+    "wgpu::Device::create_sampler": {
+      "zig_equivalent": "`gpu.Device.createSampler` (`src/root.zig`)",
+      "behavior": "Creates filtering, addressing, LOD, border color, anisotropy, and comparison sampler state.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "a stale handle never aliases the next generation block"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/root.zig",
+        "src/backends/vulkan/backend.zig"
+      ]
+    },
+    "wgpu::Device::create_shader_module": {
+      "zig_equivalent": "`gpu.Device.createShader`, `createComputeShaderFromSpirv`, `createComputeShaderFromWgsl` (`src/root.zig`)",
+      "behavior": "Creates validated shader modules from SPIR-V, WGSL, or GLSL with automatic reflection, override specialization, and binding layout derivation.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "deriveComputeInterface matches hand-authored math.spv oracle",
+        "examples/compute_reflect.zig:runMathDerived",
+        "examples/compute_reflect.zig:runAffine3dDerived",
+        "examples/compute_reflect.zig:runWgslCompiled"
+      ],
+      "negative_test_ids": [
+        "deriveComputeInterface rejects malformed words, missing entry, conflicting slots, and unsupported layouts",
+        "WGSL frontend parses compute, vertex/fragment, overrides, control flow, and rejects malformed input cleanly"
+      ],
+      "evidence": [
+        "src/root.zig",
+        "src/shader/root.zig",
+        "src/shader/spirv/layout.zig",
+        "examples/compute_reflect.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::Device::create_compute_pipeline": {
+      "zig_equivalent": "`gpu.Device.createPipeline` (`.compute = true`, `src/root.zig`)",
+      "behavior": "Creates a compute pipeline from reflected SPIR-V or compiled WGSL/GLSL compute shaders.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "examples/compute_reflect.zig:runMathDerived",
+        "examples/compute_reflect.zig:runAffine3dDerived",
+        "examples/compute_reflect.zig:runWgslCompiled"
+      ],
+      "negative_test_ids": [
+        "deriveComputeInterface rejects malformed words, missing entry, conflicting slots, and unsupported layouts"
+      ],
+      "evidence": [
+        "src/root.zig",
+        "examples/compute_reflect.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::Device::create_render_pipeline": {
+      "zig_equivalent": "`gpu.Device.createPipeline` (`.compute = false`, `src/root.zig`)",
+      "behavior": "Creates a graphics render pipeline with vertex layout, blend, dynamic blend constants/stencil ref, depth/stencil, MSAA, and raster state.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/root.zig",
+        "src/backends/vulkan/backend.zig",
+        "examples/gpu_features_e2e.zig",
+        "examples/showcase.zig"
+      ]
+    },
+    "wgpu::Device::create_command_encoder": {
+      "zig_equivalent": "`gpu.Device.createCommandEncoder` / `gpu.OwnedDevice.createCommandEncoder` (`src/core/encoder.zig`)",
+      "behavior": "Creates an independent thread-safe command encoder decoupled from mutable Device pass state.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "evidence": [
+        "src/core/encoder.zig",
+        "examples/instance_encoder.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::Device::create_render_bundle_encoder": {
+      "zig_equivalent": "`gpu.Device.createRenderBundleEncoder` (`src/core/encoder.zig`)",
+      "behavior": "Creates an independent render bundle encoder producing reusable immutable `RenderBundle`s.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "evidence": [
+        "src/core/encoder.zig"
+      ]
+    },
+    "wgpu::Device::create_bind_group_layout": {
+      "zig_equivalent": "`gpu.BindGroupLayout.init` & `gpu.bind_group.deriveLayoutsFromShader` (`src/core/bind_group.zig`)",
+      "behavior": "Creates validated bind group layouts with dynamic offsets, binding arrays, partial binding, stage visibility, and shader-derived layouts.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "BindGroupLayout, PipelineLayout, BindGroup validate dynamic offsets, sparse sets, arrays, and shader derivation"
+      ],
+      "negative_test_ids": [
+        "BindGroupLayout, PipelineLayout, BindGroup validate dynamic offsets, sparse sets, arrays, and shader derivation"
+      ],
+      "evidence": [
+        "src/core/bind_group.zig"
+      ]
+    },
+    "wgpu::Device::create_pipeline_layout": {
+      "zig_equivalent": "`gpu.PipelineLayout.init` (`src/core/bind_group.zig`)",
+      "behavior": "Creates sparse/dense multi-set pipeline layouts with validated immediate/push-constant sizes and shader reflection compatibility checks.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "BindGroupLayout, PipelineLayout, BindGroup validate dynamic offsets, sparse sets, arrays, and shader derivation"
+      ],
+      "negative_test_ids": [
+        "BindGroupLayout, PipelineLayout, BindGroup validate dynamic offsets, sparse sets, arrays, and shader derivation"
+      ],
+      "evidence": [
+        "src/core/bind_group.zig"
+      ]
+    },
+    "wgpu::Device::create_bind_group": {
+      "zig_equivalent": "`gpu.BindGroup.init` (`src/core/bind_group.zig`)",
+      "behavior": "Creates validated reusable bind groups checking resource compatibility, offset alignment, min binding size, and cross-device ownership.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "BindGroupLayout, PipelineLayout, BindGroup validate dynamic offsets, sparse sets, arrays, and shader derivation"
+      ],
+      "negative_test_ids": [
+        "BindGroupLayout, PipelineLayout, BindGroup validate dynamic offsets, sparse sets, arrays, and shader derivation"
+      ],
+      "evidence": [
+        "src/core/bind_group.zig"
+      ]
+    },
+    "wgpu::Device::create_query_set": {
+      "zig_equivalent": "`gpu.Device.createQuerySet` (`src/core/query.zig`, `src/backends/vulkan/ext_ops.zig`)",
+      "behavior": "Creates feature-gated occlusion, timestamp, and pipeline-statistics QuerySets backed by native `VkQueryPool` on Vulkan.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "negative_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "evidence": [
+        "src/core/query.zig",
+        "src/backends/vulkan/ext_ops.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::Device::create_mesh_pipeline": {
+      "zig_equivalent": "`gpu.experimental.validateMeshPipeline` (`src/core/experimental.zig`)",
+      "behavior": "Feature-gated mesh pipeline contract rejecting deterministically when `experimental_mesh_shader` is disabled.",
+      "status": "partial",
+      "tier": "experimental",
+      "positive_test_ids": [
+        "experimental features reject deterministically when disabled and validate contracts when enabled"
+      ],
+      "negative_test_ids": [
+        "experimental features reject deterministically when disabled and validate contracts when enabled"
+      ],
+      "evidence": [
+        "src/core/experimental.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    "wgpu::Device::create_blas": {
+      "zig_equivalent": "`gpu.experimental.Blas.init` (`src/core/experimental.zig`)",
+      "behavior": "Feature-gated BLAS descriptor/build/update/compaction contract.",
+      "status": "partial",
+      "tier": "experimental",
+      "positive_test_ids": [
+        "experimental features reject deterministically when disabled and validate contracts when enabled"
+      ],
+      "negative_test_ids": [
+        "experimental features reject deterministically when disabled and validate contracts when enabled"
+      ],
+      "evidence": [
+        "src/core/experimental.zig"
+      ]
+    },
+    "wgpu::Device::create_tlas": {
+      "zig_equivalent": "`gpu.experimental.Tlas.init` (`src/core/experimental.zig`)",
+      "behavior": "Feature-gated TLAS instance array contract.",
+      "status": "partial",
+      "tier": "experimental",
+      "positive_test_ids": [
+        "experimental features reject deterministically when disabled and validate contracts when enabled"
+      ],
+      "negative_test_ids": [
+        "experimental features reject deterministically when disabled and validate contracts when enabled"
+      ],
+      "evidence": [
+        "src/core/experimental.zig"
+      ]
+    },
+    "wgpu::Device::create_ray_tracing_pipeline": {
+      "zig_equivalent": "`gpu.experimental.validateRayTracingPipeline` (`src/core/experimental.zig`)",
+      "behavior": "Feature-gated ray tracing pipeline descriptor validation contract.",
+      "status": "partial",
+      "tier": "experimental",
+      "positive_test_ids": [
+        "experimental features reject deterministically when disabled and validate contracts when enabled"
+      ],
+      "negative_test_ids": [
+        "experimental features reject deterministically when disabled and validate contracts when enabled"
+      ],
+      "evidence": [
+        "src/core/experimental.zig"
+      ]
+    },
+    "wgpu::Device::features": {
+      "zig_equivalent": "`gpu.Device.features` & `gpu.OwnedDevice.enabled_features` (`src/root.zig`, `src/core/capabilities.zig`)",
+      "behavior": "Queries enabled backend and negotiated wgpu-aligned FeatureSet capabilities.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "FeatureSet negotiation and GranularLimits validation catch unsupported features and limits accurately"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/root.zig",
+        "src/core/capabilities.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    "wgpu::Device::limits": {
+      "zig_equivalent": "`gpu.Device.limits` & `gpu.OwnedDevice.enabled_limits` (`src/root.zig`, `src/core/capabilities.zig`)",
+      "behavior": "Queries effective device limits and negotiated GranularLimits.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "FeatureSet negotiation and GranularLimits validation catch unsupported features and limits accurately"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/root.zig",
+        "src/core/capabilities.zig"
+      ]
+    },
+    "wgpu::CommandEncoder": {
+      "zig_equivalent": "`gpu.CommandEncoder` (`src/core/encoder.zig`)",
+      "behavior": "Independent thread-safe command encoder supporting compute/render passes, all copy/clear directions, queries, debug markers, and state-machine enforcement.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "evidence": [
+        "src/core/encoder.zig",
+        "examples/instance_encoder.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::CommandEncoder::finish": {
+      "zig_equivalent": "`gpu.CommandEncoder.finish` (`src/core/encoder.zig`)",
+      "behavior": "Seals an open encoder into an immutable `CommandBuffer`, rejecting open passes and double-finish.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "evidence": [
+        "src/core/encoder.zig"
+      ]
+    },
+    "wgpu::CommandEncoder::begin_compute_pass": {
+      "zig_equivalent": "`gpu.CommandEncoder.beginComputePass` (`src/core/encoder.zig`)",
+      "behavior": "Begins a typed `ComputePassEncoder` while enforcing exclusive pass state.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "evidence": [
+        "src/core/encoder.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    "wgpu::CommandEncoder::begin_render_pass": {
+      "zig_equivalent": "`gpu.CommandEncoder.beginRenderPass` (`src/core/encoder.zig`)",
+      "behavior": "Begins a typed `RenderPassEncoder` supporting attachments, swapchain, clear/load/store actions, bundles, dynamic state, and occlusion queries.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/encoder.zig",
+        "examples/gpu_features_e2e.zig",
+        "examples/showcase.zig"
+      ]
+    },
+    "wgpu::CommandEncoder::copy_buffer_to_buffer": {
+      "zig_equivalent": "`gpu.CommandEncoder.copyBufferToBuffer` & `gpu.Device.copyBuffer`",
+      "behavior": "Validated GPU buffer-to-buffer copy executing natively on Vulkan.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "evidence": [
+        "src/core/transfer.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::CommandEncoder::copy_buffer_to_texture": {
+      "zig_equivalent": "`gpu.CommandEncoder.copyBufferToImage` & `gpu.Device.copyBufferToImage`",
+      "behavior": "Validated buffer-to-image copy with row pitch and compressed block checks.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "evidence": [
+        "src/core/transfer.zig",
+        "src/backends/vulkan/backend.zig"
+      ]
+    },
+    "wgpu::CommandEncoder::copy_texture_to_buffer": {
+      "zig_equivalent": "`gpu.CommandEncoder.copyImageToBuffer` & `gpu.Device.copyImageToBuffer`",
+      "behavior": "Validated image-to-buffer copy executing natively on Vulkan via `vkCmdCopyImageToBuffer`.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "evidence": [
+        "src/core/transfer.zig",
+        "src/backends/vulkan/ext_ops.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::CommandEncoder::copy_texture_to_texture": {
+      "zig_equivalent": "`gpu.CommandEncoder.copyImageToImage` & `gpu.Device.copyImageToImage`",
+      "behavior": "Validated image-to-image copy executing natively on Vulkan via `vkCmdCopyImage`.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "evidence": [
+        "src/core/transfer.zig",
+        "src/backends/vulkan/ext_ops.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::CommandEncoder::clear_buffer": {
+      "zig_equivalent": "`gpu.CommandEncoder.clearBuffer` & `gpu.Device.clearBuffer`",
+      "behavior": "4-byte-aligned buffer zero-fill executing natively via `vkCmdFillBuffer`.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/backends/vulkan/ext_ops.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::CommandEncoder::clear_texture": {
+      "zig_equivalent": "`gpu.CommandEncoder.clearImage` & `gpu.Device.clearColorImage`",
+      "behavior": "Subresource image clear executing natively via `vkCmdClearColorImage`.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/backends/vulkan/ext_ops.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::CommandEncoder::write_timestamp": {
+      "zig_equivalent": "`gpu.CommandEncoder.writeTimestampQuery` (`src/core/encoder.zig`, `src/backends/vulkan/ext_ops.zig`)",
+      "behavior": "Writes real GPU hardware timestamps via `vkCmdWriteTimestamp`.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "negative_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "evidence": [
+        "src/backends/vulkan/ext_ops.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::CommandEncoder::resolve_query_set": {
+      "zig_equivalent": "`gpu.CommandEncoder.resolveQuerySetChecked` (`src/core/encoder.zig`, `src/backends/vulkan/ext_ops.zig`)",
+      "behavior": "Resolves GPU timestamp/occlusion queries into a destination buffer via `vkCmdCopyQueryPoolResults`.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "negative_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "evidence": [
+        "src/backends/vulkan/ext_ops.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::CommandBuffer": {
+      "zig_equivalent": "`gpu.CommandBuffer` (`src/core/encoder.zig`)",
+      "behavior": "Immutable finished command buffer with single-submit enforcement and retained-resource liveness checks.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "evidence": [
+        "src/core/encoder.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    "wgpu::Queue": {
+      "zig_equivalent": "`gpu.Queue` (`src/core/encoder.zig`)",
+      "behavior": "Ordered command buffer submission queue with atomic validation, monotonic completion serials, and direct writeBuffer/writeImage.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "evidence": [
+        "src/core/encoder.zig",
+        "examples/instance_encoder.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::Queue::submit": {
+      "zig_equivalent": "`gpu.Queue.submit` (`src/core/encoder.zig`)",
+      "behavior": "Atomically validates all command buffers (device ownership, double-submit, resource liveness) before executing in order.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "evidence": [
+        "src/core/encoder.zig",
+        "examples/instance_encoder.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::Queue::write_buffer": {
+      "zig_equivalent": "`gpu.Queue.writeBuffer` / `gpu.Device.writeBuffer`",
+      "behavior": "Uploads CPU bytes into a GPU buffer via staging/transient path.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/encoder.zig",
+        "examples/showcase.zig"
+      ]
+    },
+    "wgpu::Queue::write_texture": {
+      "zig_equivalent": "`gpu.Queue.writeImage` / `gpu.Device.writeImage`",
+      "behavior": "Uploads CPU texel data into a GPU image subresource.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/encoder.zig",
+        "compare/bench_gpu.zig"
+      ]
+    },
+    "wgpu::ComputePass": {
+      "zig_equivalent": "`gpu.ComputePassEncoder` & `gpu.Pass` (`src/core/encoder.zig`, `src/root.zig`)",
+      "behavior": "Typed compute pass supporting pipeline, bindings, uniforms, direct and indirect dispatch.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "evidence": [
+        "src/core/encoder.zig",
+        "examples/instance_encoder.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::ComputePass::dispatch_workgroups": {
+      "zig_equivalent": "`gpu.ComputePassEncoder.dispatchWorkgroups` & `gpu.Pass.dispatch`",
+      "behavior": "Records a compute workgroup dispatch in an active compute pass.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "examples/compute_reflect.zig:runMathDerived",
+        "examples/compute_reflect.zig:runAffine3dDerived"
+      ],
+      "negative_test_ids": [
+        "cross-device handles and expired or nested passes are harmless"
+      ],
+      "evidence": [
+        "src/root.zig",
+        "src/core/encoder.zig",
+        "examples/compute_reflect.zig"
+      ]
+    },
+    "wgpu::ComputePass::dispatch_workgroups_indirect": {
+      "zig_equivalent": "`gpu.ComputePassEncoder.dispatchWorkgroupsIndirect` & `gpu.Pass.dispatchIndirect`",
+      "behavior": "Executes indirect compute dispatch via `vkCmdDispatchIndirect` with synchronization2 barrier.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/backends/vulkan/ext_ops.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::RenderPass": {
+      "zig_equivalent": "`gpu.RenderPassEncoder` & `gpu.Pass` (`src/core/encoder.zig`, `src/root.zig`)",
+      "behavior": "Typed render pass supporting pipelines, bindings, uniforms, viewport/scissor, dynamic blend constant & stencil ref, direct/indirect draws, bundles, and occlusion queries.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/encoder.zig",
+        "examples/gpu_features_e2e.zig",
+        "examples/showcase.zig"
+      ]
+    },
+    "wgpu::RenderPass::set_blend_constant": {
+      "zig_equivalent": "`gpu.RenderPassEncoder.setBlendConstant` & `gpu.Pass.setBlendConstant`",
+      "behavior": "Dynamically updates blend constants mid-pass via `vkCmdSetBlendConstants`.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/backends/vulkan/ext_ops.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::RenderPass::set_stencil_reference": {
+      "zig_equivalent": "`gpu.RenderPassEncoder.setStencilReference` & `gpu.Pass.setStencilReference`",
+      "behavior": "Dynamically updates stencil reference value mid-pass via `vkCmdSetStencilReference`.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/backends/vulkan/ext_ops.zig"
+      ]
+    },
+    "wgpu::RenderPass::begin_occlusion_query": {
+      "zig_equivalent": "`gpu.RenderPassEncoder.beginOcclusionQuery` (`src/core/encoder.zig`, `src/backends/vulkan/ext_ops.zig`)",
+      "behavior": "Begins a real GPU occlusion query inside a render pass (`vkCmdBeginQuery`).",
+      "status": "implemented",
+      "positive_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/backends/vulkan/ext_ops.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::RenderPass::end_occlusion_query": {
+      "zig_equivalent": "`gpu.RenderPassEncoder.endOcclusionQuery` (`src/core/encoder.zig`, `src/backends/vulkan/ext_ops.zig`)",
+      "behavior": "Ends a real GPU occlusion query inside a render pass (`vkCmdEndQuery`).",
+      "status": "implemented",
+      "positive_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/backends/vulkan/ext_ops.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::RenderPass::execute_bundles": {
+      "zig_equivalent": "`gpu.RenderPassEncoder.executeBundles` (`src/core/encoder.zig`)",
+      "behavior": "Deterministically replays reusable `RenderBundle`s with cross-device validation.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "evidence": [
+        "src/core/encoder.zig"
+      ]
+    },
+    "wgpu::RenderPass::draw_indirect": {
+      "zig_equivalent": "`gpu.RenderPassEncoder.drawIndirect` & `gpu.Pass.drawIndirect`",
+      "behavior": "Records indirect / multi-draw / count-indirect draws via `vkCmdDrawIndirect` / `vkCmdDrawIndexedIndirect` / count variants.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/encoder.zig",
+        "src/backends/vulkan/ext_ops.zig"
+      ]
+    },
+    "wgpu::RenderBundle": {
+      "zig_equivalent": "`gpu.RenderBundle` (`src/core/encoder.zig`)",
+      "behavior": "Immutable pre-recorded draw sequence reusable across multiple render passes.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/encoder.zig"
+      ]
+    },
+    "wgpu::RenderBundleEncoder": {
+      "zig_equivalent": "`gpu.RenderBundleEncoder` (`src/core/encoder.zig`)",
+      "behavior": "Independent render bundle encoder.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/encoder.zig"
+      ]
+    },
+    "wgpu::BindGroupLayout": {
+      "zig_equivalent": "`gpu.BindGroupLayout` (`src/core/bind_group.zig`)",
+      "behavior": "Validated descriptor set layout with dynamic offsets, arrays, partial binding, and hash-based compatibility.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "BindGroupLayout, PipelineLayout, BindGroup validate dynamic offsets, sparse sets, arrays, and shader derivation"
+      ],
+      "negative_test_ids": [
+        "BindGroupLayout, PipelineLayout, BindGroup validate dynamic offsets, sparse sets, arrays, and shader derivation"
+      ],
+      "evidence": [
+        "src/core/bind_group.zig"
+      ]
+    },
+    "wgpu::PipelineLayout": {
+      "zig_equivalent": "`gpu.PipelineLayout` (`src/core/bind_group.zig`)",
+      "behavior": "Validated multi-set pipeline layout with immediate data range and shader reflection verification.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "BindGroupLayout, PipelineLayout, BindGroup validate dynamic offsets, sparse sets, arrays, and shader derivation"
+      ],
+      "negative_test_ids": [
+        "BindGroupLayout, PipelineLayout, BindGroup validate dynamic offsets, sparse sets, arrays, and shader derivation"
+      ],
+      "evidence": [
+        "src/core/bind_group.zig"
+      ]
+    },
+    "wgpu::BindGroup": {
+      "zig_equivalent": "`gpu.BindGroup` (`src/core/bind_group.zig`)",
+      "behavior": "Validated reusable resource binding group with dynamic offset alignment checks.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "BindGroupLayout, PipelineLayout, BindGroup validate dynamic offsets, sparse sets, arrays, and shader derivation"
+      ],
+      "negative_test_ids": [
+        "BindGroupLayout, PipelineLayout, BindGroup validate dynamic offsets, sparse sets, arrays, and shader derivation"
+      ],
+      "evidence": [
+        "src/core/bind_group.zig"
+      ]
+    },
+    "wgpu::QuerySet": {
+      "zig_equivalent": "`gpu.QuerySet` (`src/core/query.zig`)",
+      "behavior": "Feature-gated occlusion, timestamp, and pipeline-statistics query pool.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "negative_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "evidence": [
+        "src/core/query.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::Buffer": {
+      "zig_equivalent": "`gpu.Buffer` (`src/root.zig`)",
+      "behavior": "Epoch + generation-checked 64-bit buffer handle preventing 65,536-reuse aliasing and cross-device use.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "a stale handle never aliases the next generation block"
+      ],
+      "negative_test_ids": [
+        "cross-device handles and expired or nested passes are harmless"
+      ],
+      "evidence": [
+        "src/root.zig",
+        "src/core/pool.zig"
+      ]
+    },
+    "wgpu::Buffer::destroy": {
+      "zig_equivalent": "`gpu.Device.destroy` (`src/root.zig`)",
+      "behavior": "Destroys a buffer safely, ignoring stale or cross-device handles and deferring GPU reclamation until fence completion.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "a stale handle never aliases the next generation block"
+      ],
+      "negative_test_ids": [
+        "cross-device handles and expired or nested passes are harmless"
+      ],
+      "evidence": [
+        "src/root.zig",
+        "src/backends/vulkan/backend.zig"
+      ]
+    },
+    "wgpu::Buffer::map_async": {
+      "zig_equivalent": "`gpu.MappedBuffer.mapAsync` (`src/core/transfer.zig`)",
+      "behavior": "Host-visible buffer range mapping state machine enforcing mode, alignment, and non-overlapping map state.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "evidence": [
+        "src/core/transfer.zig"
+      ]
+    },
+    "wgpu::Buffer::get_mapped_range": {
+      "zig_equivalent": "`gpu.MappedBuffer.getMappedRangeConst` (`src/core/transfer.zig`)",
+      "behavior": "Returns validated read-only slice over a mapped buffer range.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "evidence": [
+        "src/core/transfer.zig"
+      ]
+    },
+    "wgpu::Buffer::get_mapped_range_mut": {
+      "zig_equivalent": "`gpu.MappedBuffer.getMappedRange` (`src/core/transfer.zig`)",
+      "behavior": "Returns validated mutable slice over a write-mapped buffer range.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "evidence": [
+        "src/core/transfer.zig"
+      ]
+    },
+    "wgpu::Buffer::unmap": {
+      "zig_equivalent": "`gpu.MappedBuffer.unmap` (`src/core/transfer.zig`)",
+      "behavior": "Unmaps a mapped buffer range and rejects double-unmap.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "evidence": [
+        "src/core/transfer.zig"
+      ]
+    },
+    "wgpu::Texture": {
+      "zig_equivalent": "`gpu.Image` (`src/root.zig`)",
+      "behavior": "Epoch + generation-checked 64-bit texture handle.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/root.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::TextureView": {
+      "zig_equivalent": "`gpu.View` (`src/root.zig`)",
+      "behavior": "Typed texture, storage, or render attachment view handle.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "examples/compute_reflect.zig:runMathDerived"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/root.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu::Sampler": {
+      "zig_equivalent": "`gpu.Sampler` (`src/root.zig`)",
+      "behavior": "Epoch + generation-checked sampler handle.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "a stale handle never aliases the next generation block"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/root.zig"
+      ]
+    },
+    "wgpu::PipelineCache": {
+      "zig_equivalent": "`gpu.Device.pipelineCacheData` & `BackendOptions.vulkan.pipeline_cache_data` (`src/backends/vulkan/pipeline_cache.zig`)",
+      "behavior": "Serialized Vulkan pipeline cache loading, UUID validation, Mesa header repair, and export.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "cache headers are little endian and short Mesa sizes require a full matching UUID"
+      ],
+      "negative_test_ids": [
+        "cache headers are little endian and short Mesa sizes require a full matching UUID"
+      ],
+      "evidence": [
+        "src/backends/vulkan/pipeline_cache.zig"
+      ]
+    },
+    "wgpu_hal::vulkan": {
+      "zig_equivalent": "`src/backends/vulkan/` + `src/platform/vulkan.zig` + `src/core/instance.zig`",
+      "behavior": "Native Vulkan 1.3 backend with dynamic rendering, synchronization2, descriptor sets/buffers, indirect draw/dispatch, timestamp/occlusion queries, all copy/clear directions, dynamic blend/stencil, staging, async readback, and multi-adapter probing.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "examples/compute_reflect.zig:runMathDerived",
+        "examples/compute_reflect.zig:runAffine3dDerived",
+        "examples/compute_reflect.zig:runWgslCompiled"
+      ],
+      "negative_test_ids": [
+        "cancelled readback retains GPU objects after a healthy fence-query error",
+        "vulkan status classification distinguishes DeviceLost and SurfaceLost"
+      ],
+      "evidence": [
+        "src/backends/vulkan/backend.zig",
+        "src/backends/vulkan/ext_ops.zig",
+        "src/platform/vulkan.zig",
+        "examples/instance_encoder.zig",
+        "examples/gpu_features_e2e.zig",
+        "examples/showcase.zig",
+        "compare/results.json",
+        "compare/bench_results.json"
+      ]
+    },
+    "wgpu_hal::metal": {
+      "zig_equivalent": "`src/backends/metal/` + `src/core/backend_contracts.zig`",
+      "behavior": "Native Metal backend source implementation + MSL shader compiler writer; cross-compiles cleanly to `aarch64-macos` (compilation only, no macOS GPU on Linux host).",
+      "status": "partial",
+      "positive_test_ids": [
+        "MSL backend emits Metal kernel with thread_position_in_grid and device buffer",
+        "multi-backend contract matrix covers every backend with consistent shader targets and conventions"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/backends/metal/backend.zig",
+        "src/shader/back/msl.zig",
+        "src/core/backend_contracts.zig"
+      ]
+    },
+    "wgpu_hal::dx12": {
+      "zig_equivalent": "`src/backends/d3d12/` + `src/backends/dxgi/` (+ D3D11 in `src/backends/d3d11/`) + `src/core/backend_contracts.zig`",
+      "behavior": "Native D3D12 (and preserved D3D11) backend source + HLSL shader writer; cross-compiles cleanly to `x86_64-windows-gnu` (compilation only, no Windows GPU on Linux host).",
+      "status": "partial",
+      "positive_test_ids": [
+        "HLSL backend emits valid SM5.1 compute shader from math.spv",
+        "multi-backend contract matrix covers every backend with consistent shader targets and conventions"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/backends/d3d12/backend.zig",
+        "src/backends/d3d11/backend.zig",
+        "src/shader/back/hlsl.zig",
+        "src/core/backend_contracts.zig"
+      ]
+    },
+    "wgpu_hal::gles": {
+      "zig_equivalent": "`src/backends/gl/` + `src/core/backend_contracts.zig`",
+      "behavior": "Native OpenGL Core / GLES3 backend source + GLSL/GLES shader writers.",
+      "status": "partial",
+      "positive_test_ids": [
+        "GLSL backend emits both desktop GLSL 450 and GLSL ES 310",
+        "multi-backend contract matrix covers every backend with consistent shader targets and conventions"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/backends/gl/backend.zig",
+        "src/shader/back/glsl.zig",
+        "src/core/backend_contracts.zig"
+      ]
+    },
+    "wgpu_hal::noop": {
+      "zig_equivalent": "`src/backends/dummy.zig`",
+      "behavior": "No-op dummy backend strictly separated from native execution tests.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "a stale handle never aliases the next generation block",
+        "cross-device handles and expired or nested passes are harmless"
+      ],
+      "negative_test_ids": [
+        "cross-device handles and expired or nested passes are harmless"
+      ],
+      "evidence": [
+        "src/backends/dummy.zig"
+      ]
+    },
+    "wgpu::backend::webgpu": {
+      "zig_equivalent": "`src/backends/wgpu/` + `src/platform/web.zig` + `src/core/backend_contracts.zig`",
+      "behavior": "WebGPU C/browser backend adapter; cross-compiles cleanly to `wasm32-freestanding` (compilation only).",
+      "status": "partial",
+      "positive_test_ids": [
+        "multi-backend contract matrix covers every backend with consistent shader targets and conventions"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/backends/wgpu/backend.zig",
+        "src/platform/web.zig",
+        "src/core/backend_contracts.zig"
+      ]
+    },
+    "wgpu_naga_bridge::features_to_naga_capabilities": {
+      "zig_equivalent": "`gpu.FeatureSet.toShaderCapabilities` (`src/core/capabilities.zig`)",
+      "behavior": "Maps negotiated `FeatureSet` and `DownlevelFlags` directly to `gpu.shader.valid.Capabilities`.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "FeatureSet negotiation and GranularLimits validation catch unsupported features and limits accurately"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/capabilities.zig",
+        "src/shader/valid.zig"
+      ]
+    },
+    "wgpu_naga_bridge::create_validator": {
+      "zig_equivalent": "`gpu.shader.valid.Validator` (`src/shader/valid.zig`)",
+      "behavior": "Constructs semantic shader validator from negotiated device capabilities and validation flags.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "IR validator accepts valid compute shader and rejects non-uniform barrier, readonly write, and missing caps"
+      ],
+      "negative_test_ids": [
+        "IR validator accepts valid compute shader and rejects non-uniform barrier, readonly write, and missing caps"
+      ],
+      "evidence": [
+        "src/shader/valid.zig"
+      ]
+    },
+    "naga::ir": {
+      "zig_equivalent": "`gpu.shader.ir` (`src/shader/ir.zig`)",
+      "behavior": "Allocator-owned portable shader IR with typed arenas, handles, spans, types, constants, overrides, expressions, statements, and layout calculation.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "shader IR module builds, intern types, computes layout, and cleans up without leaks"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/shader/ir.zig"
+      ]
+    },
+    "naga::arena": {
+      "zig_equivalent": "`gpu.shader.ir.Arena` / `Handle` / `Range` (`src/shader/ir.zig`)",
+      "behavior": "Stable typed arena containers with explicit allocator ownership and span tracking.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "shader IR module builds, intern types, computes layout, and cleans up without leaks"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/shader/ir.zig"
+      ]
+    },
+    "naga::valid": {
+      "zig_equivalent": "`gpu.shader.valid` (`src/shader/valid.zig`)",
+      "behavior": "Semantic validator checking handle bounds, type layouts, stage IO, capabilities, barriers, atomics, uniformity, and global usage.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "IR validator accepts valid compute shader and rejects non-uniform barrier, readonly write, and missing caps"
+      ],
+      "negative_test_ids": [
+        "IR validator accepts valid compute shader and rejects non-uniform barrier, readonly write, and missing caps"
+      ],
+      "evidence": [
+        "src/shader/valid.zig"
+      ]
+    },
+    "naga::front::wgsl": {
+      "zig_equivalent": "`gpu.shader.front.wgsl` (`src/shader/front/wgsl.zig`)",
+      "behavior": "Pure-Zig WGSL lexer, recursive-descent parser, and IR builder with OOM-safe cleanup and structured line/col diagnostics (verified on 69/201 Naga WGSL corpus files + live Vulkan execution).",
+      "status": "partial",
+      "positive_test_ids": [
+        "WGSL frontend parses compute, vertex/fragment, overrides, control flow, and rejects malformed input cleanly",
+        "examples/compute_reflect.zig:runWgslCompiled"
+      ],
+      "negative_test_ids": [
+        "WGSL frontend parses compute, vertex/fragment, overrides, control flow, and rejects malformed input cleanly"
+      ],
+      "evidence": [
+        "src/shader/front/wgsl.zig",
+        "docs/corpus_report.json",
+        "examples/compute_reflect.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "naga::front::spv": {
+      "zig_equivalent": "`gpu.shader.front.spv` + `gpu.spirv` (`src/shader/front/spv.zig`, `src/shader/spirv/`)",
+      "behavior": "Pure-Zig binary SPIR-V parser lifting into portable IR plus full reflection, validation, and compute layout derivation.",
+      "status": "partial",
+      "positive_test_ids": [
+        "SPIR-V frontend lifts compare/math.spv and affine3d.spv into valid portable IR",
+        "reflect extracts entry point and bindings from real card.frag.spv",
+        "reflect extracts workgroup size, descriptor set, binding, access, and min size from math.spv",
+        "deriveComputeInterface matches hand-authored math.spv oracle",
+        "deriveComputeInterface handles second shader affine3d.spv with 3D workgroup and non-zero bindings"
+      ],
+      "negative_test_ids": [
+        "validator catches bad magic, missing terminator, and accepts valid real glslc SPIR-V",
+        "deriveComputeInterface rejects malformed words, missing entry, conflicting slots, and unsupported layouts"
+      ],
+      "evidence": [
+        "src/shader/front/spv.zig",
+        "src/shader/spirv/reflect.zig",
+        "src/shader/spirv/validator.zig",
+        "src/shader/spirv/layout.zig",
+        "examples/compute_reflect.zig"
+      ]
+    },
+    "naga::front::glsl": {
+      "zig_equivalent": "`gpu.shader.front.glsl` (`src/shader/front/glsl.zig`)",
+      "behavior": "Pure-Zig Vulkan-semantics GLSL 440+ frontend parsing compute shaders into portable IR and rejecting GLSL < 440.",
+      "status": "partial",
+      "positive_test_ids": [
+        "GLSL frontend parses compare/math.comp and affine3d.comp into valid IR and rejects GLSL < 440"
+      ],
+      "negative_test_ids": [
+        "GLSL frontend parses compare/math.comp and affine3d.comp into valid IR and rejects GLSL < 440"
+      ],
+      "evidence": [
+        "src/shader/front/glsl.zig"
+      ]
+    },
+    "naga::back::spv": {
+      "zig_equivalent": "`gpu.shader.back.spv` + `gpu.spirv.ModuleBuilder` (`src/shader/back/spv.zig`, `src/shader/spirv/module.zig`)",
+      "behavior": "Pure-Zig SPIR-V 1.3 binary emitter supporting compute, vertex, and fragment shaders, structured CFG, GLSL.std.450, and Naga-verified output executing on Vulkan.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "module builder emits valid ordered SPIR-V header and deduplicates types",
+        "WGSL -> IR -> SPIR-V round-trip passes structural validator and reflection matches math.spv",
+        "examples/compute_reflect.zig:runWgslCompiled"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/shader/back/spv.zig",
+        "src/shader/spirv/module.zig",
+        "docs/corpus_report.json",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "naga::back::wgsl": {
+      "zig_equivalent": "`gpu.shader.back.wgsl` (`src/shader/back/wgsl.zig`)",
+      "behavior": "Pure-Zig WGSL emitter verified against Naga 31.0.0 CLI oracle.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "SPIR-V math.spv -> IR -> WGSL emits valid WGSL"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/shader/back/wgsl.zig",
+        "docs/corpus_report.json"
+      ]
+    },
+    "naga::back::hlsl": {
+      "zig_equivalent": "`gpu.shader.back.hlsl` (`src/shader/back/hlsl.zig`)",
+      "behavior": "Pure-Zig HLSL SM 5.0+/6.0+ emitter.",
+      "status": "partial",
+      "positive_test_ids": [
+        "HLSL backend emits valid SM5.1 compute shader from math.spv"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/shader/back/hlsl.zig"
+      ]
+    },
+    "naga::back::msl": {
+      "zig_equivalent": "`gpu.shader.back.msl` (`src/shader/back/msl.zig`)",
+      "behavior": "Pure-Zig Metal Shading Language (MSL 2.0-3.1) emitter.",
+      "status": "partial",
+      "positive_test_ids": [
+        "MSL backend emits Metal kernel with thread_position_in_grid and device buffer"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/shader/back/msl.zig"
+      ]
+    },
+    "naga::back::glsl": {
+      "zig_equivalent": "`gpu.shader.back.glsl` (`src/shader/back/glsl.zig`)",
+      "behavior": "Pure-Zig desktop GLSL (330/430/450) and GLSL ES (300/310/320) emitter validated with glslc.",
+      "status": "partial",
+      "positive_test_ids": [
+        "GLSL backend emits both desktop GLSL 450 and GLSL ES 310"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/shader/back/glsl.zig"
+      ]
+    },
+    "naga::back::dot": {
+      "zig_equivalent": "`gpu.shader.back.dot` (`src/shader/back/dot.zig`)",
+      "behavior": "Pure-Zig GraphViz DOT IR visualizer.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "DOT writer emits valid GraphViz graph"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/shader/back/dot.zig"
+      ]
+    },
+    "naga::back::pipeline_constants": {
+      "zig_equivalent": "`gpu.shader.pass.processOverrides` (`src/shader/pass.zig`)",
+      "behavior": "Pipeline override specialization and constant evaluation tested end-to-end on Vulkan.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "override specialization evaluates workgroup size and constant expressions",
+        "examples/compute_reflect.zig:runWgslCompiled"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/shader/pass.zig",
+        "examples/compute_reflect.zig"
+      ]
+    },
+    "naga::proc::constant_evaluator": {
+      "zig_equivalent": "`gpu.shader.pass.evalGlobalExpr` (`src/shader/pass.zig`)",
+      "behavior": "Compile-time global constant expression evaluator.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "override specialization evaluates workgroup size and constant expressions"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/shader/pass.zig"
+      ]
+    },
+    "naga::proc::layouter": {
+      "zig_equivalent": "`gpu.shader.ir.Module.typeLayout` (`src/shader/ir.zig`)",
+      "behavior": "Computes std140/std430/WGSL type sizes, alignments, and strides.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "shader IR module builds, intern types, computes layout, and cleans up without leaks"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/shader/ir.zig"
+      ]
+    },
+    "naga_cli::cli": {
+      "zig_equivalent": "`zig-out/bin/gpu-shader` (`tools/shader_cli.zig`)",
+      "behavior": "Offline pure-Zig shader compiler CLI supporting validate, reflect, disasm, and cross-language convert.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "WGSL -> IR -> SPIR-V round-trip passes structural validator and reflection matches math.spv"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "tools/shader_cli.zig",
+        "docs/corpus_report.json"
+      ]
+    },
+    "wgpu_player::trace_replay": {
+      "zig_equivalent": "`gpu.CommandTrace` (`src/core/query.zig`)",
+      "behavior": "Deterministic command trace capture, binary wire serialization, and replay verification.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "negative_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "evidence": [
+        "src/core/query.zig"
+      ]
+    },
+    "wgpu::util::StagingBelt": {
+      "zig_equivalent": "`gpu.StagingBelt` (`src/core/transfer.zig`)",
+      "behavior": "Chunked recyclable staging upload allocator with finish/recall lifecycle and AllocatorReport stats.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/transfer.zig"
+      ]
+    },
+    "wgpu_core_remote::Global": {
+      "zig_equivalent": "`gpu.CommandTrace` wire protocol (`src/core/query.zig`)",
+      "behavior": "Serializable binary command stream protocol foundation for remote/replay execution.",
+      "status": "partial",
+      "positive_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "negative_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "evidence": [
+        "src/core/query.zig"
+      ]
+    },
+    "wgpu_core::command::encoder": {
+      "zig_equivalent": "`gpu.CommandEncoder` (`src/core/encoder.zig`)",
+      "behavior": "Independent command encoder state machine and recording.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "evidence": [
+        "src/core/encoder.zig"
+      ]
+    },
+    "wgpu_core::command::bundle": {
+      "zig_equivalent": "`gpu.RenderBundleEncoder` / `gpu.RenderBundle` (`src/core/encoder.zig`)",
+      "behavior": "Reusable render bundle recording and deterministic replay.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "CommandEncoder enforces state machine, wrong-device, double-submit, destruction-during-flight, bundles, and multi-thread recording"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/encoder.zig"
+      ]
+    },
+    "wgpu_core::command::query": {
+      "zig_equivalent": "`gpu.QuerySet` + `src/backends/vulkan/ext_ops.zig`",
+      "behavior": "Query validation, native Vulkan pool execution, and resolve.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "negative_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "evidence": [
+        "src/core/query.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu_core::command::transfer": {
+      "zig_equivalent": "`gpu.transfer` (`src/core/transfer.zig`) + `src/backends/vulkan/ext_ops.zig`",
+      "behavior": "All copy directions and compressed block/pitch validation.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "evidence": [
+        "src/core/transfer.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    },
+    "wgpu_core::init_tracker::buffer": {
+      "zig_equivalent": "`gpu.BufferInitTracker` (`src/core/transfer.zig`)",
+      "behavior": "Uninitialized byte-range tracking and lazy split/drain.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "transfer validation covers compressed blocks, bounds, initialization tracking, mapping, suballocator, and StagingBelt"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/transfer.zig"
+      ]
+    },
+    "wgpu_core::binding_model": {
+      "zig_equivalent": "`gpu.bind_group` (`src/core/bind_group.zig`)",
+      "behavior": "BindGroupLayout, PipelineLayout, BindGroup validation, dynamic offsets, and shader-derived layout compatibility.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "BindGroupLayout, PipelineLayout, BindGroup validate dynamic offsets, sparse sets, arrays, and shader derivation"
+      ],
+      "negative_test_ids": [
+        "BindGroupLayout, PipelineLayout, BindGroup validate dynamic offsets, sparse sets, arrays, and shader derivation"
+      ],
+      "evidence": [
+        "src/core/bind_group.zig"
+      ]
+    },
+    "wgpu_core::timestamp_normalization": {
+      "zig_equivalent": "`gpu.query.timestampDeltaNs` (`src/core/query.zig`)",
+      "behavior": "Bit-width wrap-around masking and `timestampPeriod` nanosecond conversion.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "QuerySet gates features, validates resolve bounds, handles timestamp wrap, and CommandTrace round-trips deterministically"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/query.zig",
+        "examples/gpu_features_e2e.zig"
+      ]
+    }
+  },
+  "prefix_rules": [
+    {
+      "prefix": "wgpu_types::Limits::",
+      "zig_equivalent": "`gpu.GranularLimits` (`src/core/capabilities.zig`)",
+      "behavior": "Granular device limit queried from native adapters and strictly validated on `Adapter.requestDevice`.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "FeatureSet negotiation and GranularLimits validation catch unsupported features and limits accurately"
+      ],
+      "negative_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "evidence": [
+        "src/core/capabilities.zig",
+        "src/core/instance.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    {
+      "prefix": "wgpu_types::DownlevelFlags::",
+      "zig_equivalent": "`gpu.DownlevelFlags` (`src/core/capabilities.zig`)",
+      "behavior": "Downlevel capability bitfield aligned with wgpu downlevel profiles and backend contracts.",
+      "status": "implemented",
+      "positive_test_ids": [
+        "multi-backend contract matrix covers every backend with consistent shader targets and conventions"
+      ],
+      "negative_test_ids": [],
+      "evidence": [
+        "src/core/capabilities.zig",
+        "src/core/backend_contracts.zig"
+      ]
+    },
+    {
+      "prefix": "wgpu_types::Features::EXPERIMENTAL_",
+      "tier": "experimental",
+      "zig_equivalent": "`gpu.FeatureSet.experimental_*` (`src/core/capabilities.zig`, `src/core/experimental.zig`)",
+      "behavior": "Individually-gated experimental feature probed natively on Vulkan adapters and deterministically rejected on incapable hardware.",
+      "status": "partial",
+      "positive_test_ids": [
+        "experimental features reject deterministically when disabled and validate contracts when enabled"
+      ],
+      "negative_test_ids": [
+        "experimental features reject deterministically when disabled and validate contracts when enabled",
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "evidence": [
+        "src/core/capabilities.zig",
+        "src/core/experimental.zig",
+        "src/core/instance.zig",
+        "examples/instance_encoder.zig"
+      ]
+    },
+    {
+      "prefix": "wgpu_types::Features::",
+      "tier": "optional",
+      "zig_equivalent": "`gpu.FeatureSet` (`src/core/capabilities.zig`, `src/core/instance.zig`)",
+      "behavior": "Negotiable GPU feature flag probed from native adapters and validated strictly during `Adapter.requestDevice`.",
+      "status": "partial",
+      "positive_test_ids": [
+        "FeatureSet negotiation and GranularLimits validation catch unsupported features and limits accurately"
+      ],
+      "negative_test_ids": [
+        "Instance adapter enumeration and strict feature/limit rejection on dummy and live adapters"
+      ],
+      "evidence": [
+        "src/core/capabilities.zig",
+        "src/core/instance.zig",
+        "examples/instance_encoder.zig"
+      ]
+    }
+  ]
+}

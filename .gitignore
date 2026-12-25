@@ -1,0 +1,7 @@
+/.ref/
+.zig-cache/
+zig-out/
+compare/target/
+compare/oracle-target/
+**/__pycache__/
+*.pyc

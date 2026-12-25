@@ -1,0 +1,20 @@
+.{
+    .name = .gpu,
+    .fingerprint = 0xbd89f8f2e9a9f466,
+    .version = "0.1.0",
+    .minimum_zig_version = "0.17.1",
+    .paths = .{
+        "src",
+        "examples",
+        "tools",
+        "compare/main.zig",
+        "compare/math.comp",
+        "compare/math.spv",
+        "compare/bench_gpu.zig",
+        "build.zig",
+        "build.zig.zon",
+        "README.md",
+        "LICENSE",
+        "LICENSE-ZUI",
+    },
+}
